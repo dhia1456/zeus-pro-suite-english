@@ -1,0 +1,66 @@
+{
+  "name": "zeus-pro-suite",
+  "version": "1.0.0",
+  "description": "Software completo para Redragon Zeus Pro H510-PRO (preto, sem fio, 7.1)",
+  "main": "src/main/main.js",
+  "author": "Rodrigo",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dorrigro/zeus-pro-suite.git"
+  },
+  "scripts": {
+    "start": "electron .",
+    "postinstall": "node scripts/ensure-electron.js",
+    "engine": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe /nologo /optimize /platform:x64 /target:exe /out:native\\AudioEngine.exe native\\AudioEngine.cs",
+    "dist": "npm run engine && electron-builder --win nsis",
+    "dist:dir": "electron-builder --win dir"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.zeuspro.suite",
+    "productName": "Zeus Pro Suite",
+    "copyright": "MIT",
+    "asar": true,
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "native/AudioEngine.exe",
+        "to": "native/AudioEngine.exe"
+      }
+    ],
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "ZeusProSuite-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Zeus Pro Suite",
+      "uninstallDisplayName": "Zeus Pro Suite (H510-PRO)"
+    }
+  }
+}

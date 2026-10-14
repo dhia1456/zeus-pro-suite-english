@@ -1,0 +1,7 @@
+node_modules/
+dist/
+native/debug.txt
+*.log
+.DS_Store
+.idea/
+.vscode/
