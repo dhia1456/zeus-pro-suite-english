@@ -16,7 +16,7 @@ namespace ZeusPro
             {
                 if (args.Length == 0)
                 {
-                    Console.WriteLine("{\"ok\":false,\"error\":\"uso: list | status | volume <id> <0-100> | mute <id> <0|1> | default <id> | sessions | session-volume <pid> <0-100> | peaks\"}");
+                    Console.WriteLine("{\"ok\":false,\"error\":\"Usage: list | status | volume <id> <0-100> | mute <id> <0|1> | default <id> | sessions | session-volume <pid> <0-100> | peaks\"}");
                     return 1;
                 }
                 if (args[0].ToLowerInvariant() == "ping")
@@ -60,7 +60,7 @@ namespace ZeusPro
                             Console.WriteLine(J.Obj(new Kv("ok", true), new Kv("peaks", mm.Peaks())));
                             return 0;
                         default:
-                            Console.WriteLine(J.Obj(new Kv("ok", false), new Kv("error", "comando desconhecido")));
+                            Console.WriteLine(J.Obj(new Kv("ok", false), new Kv("error", "unknown command")));
                             return 1;
                     }
                 }
@@ -455,7 +455,7 @@ namespace ZeusPro
                             }
                             finally { Native.Fn<HrRelease>(ctl, 2)(ctl); }
                         }
-                        if (!found) throw new Exception("sessão não encontrada: pid " + pid);
+                        if (!found) throw new Exception("session not found: pid " + pid);
                     }
                     finally { Native.Fn<HrRelease>(en, 2)(en); }
                 }
