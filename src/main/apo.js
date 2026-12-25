@@ -20,10 +20,11 @@ function suiteFile() {
 function render(state) {
   const profile = state.profiles[state.activeProfile] || state.profiles.fps;
   const bands = profile.bands || BANDS.map(() => 0);
+  const frequencies = profile.frequencies || BANDS;
   const pre = state.master?.preampDb ?? -6;
   const s = state.surround || {};
   const mic = state.mic || {};
-  const graphic = BANDS.map((f, i) => `${f} ${Number(bands[i] || 0).toFixed(2)}`).join("; ");
+  const graphic = frequencies.map((f, i) => `${f} ${Number(bands[i] || 0).toFixed(3)}`).join("; ");
   const amount = s.enabled ? Number(s.amount || 0) : 0;
   const delay = s.rearDelayMs || 14;
   const xf = (s.crossfeed || 0.28) * amount;
