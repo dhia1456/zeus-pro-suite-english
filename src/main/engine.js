@@ -7,7 +7,7 @@ function exe() {
   const dev = path.join(__dirname, "..", "..", "native", "AudioEngine.exe");
   if (fs.existsSync(packed)) return packed;
   if (fs.existsSync(dev)) return dev;
-  throw new Error("AudioEngine.exe não encontrado. Compile com npm run engine");
+  throw new Error("AudioEngine.exe not found. Build it with npm run engine");
 }
 
 function run(args) {
@@ -21,7 +21,7 @@ function run(args) {
     child.on("close", () => {
       try {
         const json = JSON.parse(out.trim() || "{}");
-        if (json.ok === false) reject(new Error(json.error || err || "falha no motor de áudio"));
+        if (json.ok === false) reject(new Error(json.error || err || "audio engine failure"));
         else resolve(json);
       } catch (e) {
         reject(new Error(err || out || e.message));
