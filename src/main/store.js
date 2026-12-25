@@ -15,13 +15,13 @@ function file() {
 const defaults = () => ({
   activeProfile: "fps",
   profiles: {
-    plano: preset("Plano", [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], { surround: 0.35, bass: 0 }),
-    fps: preset("FPS / Passos", [-2, -1, 1, 3, 2, 4, 5, 3, 1, -1], { surround: 0.72, bass: -2 }),
-    musica: preset("Música", [4, 3, 1, 0, -1, 0, 1, 2, 3, 4], { surround: 0.4, bass: 3 }),
-    filme: preset("Filme / 7.1", [3, 2, 1, 0, 0, 1, 2, 2, 1, 0], { surround: 0.88, bass: 4 }),
-    voz: preset("Voz / Chat", [-4, -3, -1, 2, 4, 5, 3, 1, 0, -2], { surround: 0.25, bass: -3 }),
+    plano: preset("Flat", [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], { surround: 0.35, bass: 0 }),
+    fps: preset("FPS / Footsteps", [-2, -1, 1, 3, 2, 4, 5, 3, 1, -1], { surround: 0.72, bass: -2 }),
+    musica: preset("Music", [4, 3, 1, 0, -1, 0, 1, 2, 3, 4], { surround: 0.4, bass: 3 }),
+    filme: preset("Movie / 7.1", [3, 2, 1, 0, 0, 1, 2, 2, 1, 0], { surround: 0.88, bass: 4 }),
+    voz: preset("Voice / Chat", [-4, -3, -1, 2, 4, 5, 3, 1, 0, -2], { surround: 0.25, bass: -3 }),
     bass: preset("Bass Boost", [8, 6, 4, 1, 0, -1, 0, 1, 2, 3], { surround: 0.45, bass: 7 }),
-    competitivo: preset("Competitivo", [-3, -2, 0, 2, 3, 6, 5, 2, 0, -2], { surround: 0.8, bass: -4 }),
+    competitivo: preset("Competitive", [-3, -2, 0, 2, 3, 6, 5, 2, 0, -2], { surround: 0.8, bass: -4 }),
   },
   mic: {
     gainDb: 6,
