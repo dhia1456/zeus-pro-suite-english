@@ -55,16 +55,16 @@ function rebuildTray() {
   const p = state?.activeProfile || "fps";
   tray.setContextMenu(
     Menu.buildFromTemplate([
-      { label: "Abrir Zeus Pro Suite", click: () => win?.show() },
+      { label: "Open Zeus Pro Suite", click: () => win?.show() },
       { type: "separator" },
       { label: `Perfil: ${state?.profiles?.[p]?.name || p}`, enabled: false },
-      { label: "Definir como dispositivo padrão", click: async () => {
+      { label: "Set as default device", click: async () => {
           const st = await engine.status();
           const id = st.status?.zeus?.render?.id;
           if (id) await engine.setDefault(id);
         } },
       { type: "separator" },
-      { label: "Sair", click: () => { app.isQuiting = true; app.quit(); } },
+      { label: "Quit", click: () => { app.isQuiting = true; app.quit(); } },
     ])
   );
 }
