@@ -1,20 +1,20 @@
-# Desenvolvimento
+# Development
 
-## Estrutura
+## Project structure
 
 ```
-src/main/          processo Electron (IPC, bandeja, atalhos, APO)
-src/renderer/      interface
+src/main/          Electron main process (IPC, tray, shortcuts, APO)
+src/renderer/      User interface
 src/preload.js
-native/AudioEngine.cs   motor WASAPI / Core Audio (vtable COM x64)
-native/AudioEngine.exe  binário gerado (`npm run engine`)
-build/             ícone do instalador
-scripts/           pós-install do Electron
+native/AudioEngine.cs   WASAPI / Core Audio engine (COM vtable x64)
+native/AudioEngine.exe  Generated binary (`npm run engine`)
+build/             Installer icon
+scripts/           Electron post-install script
 ```
 
-O `AudioEngine.exe` enumera endpoints, volume, mute, dispositivo padrão (IPolicyConfig) e picos. Identifica o Zeus Pro por nome `H510-PRO`, XIISOUND ou VID/PID `040B:0897`.
+`AudioEngine.exe` enumerates endpoints, volume, mute, default device (IPolicyConfig), and audio peaks. It identifies the Zeus Pro by the `H510-PRO` name, XIISOUND, or VID/PID `040B:0897`.
 
-## Comandos
+## Commands
 
 ```bat
 npm install
@@ -23,17 +23,17 @@ npm start
 npm run dist
 ```
 
-`npm run dist` empacota com electron-builder (NSIS x64) em `dist\ZeusProSuite-Setup-1.0.0.exe`. O motor nativo vai para `resources\native\AudioEngine.exe` no app instalado.
+`npm run dist` packages the app with electron-builder (NSIS x64) into `dist\\ZeusProSuite-Setup-1.0.0.exe`. The native engine is placed at `resources\\native\\AudioEngine.exe` in the installed app.
 
-## Requisitos para build
+## Build requirements
 
 - Node.js 18+
-- Windows 64 bits
-- Compilador `csc.exe` do .NET Framework 4 (`npm run engine`)
-- Rede na primeira geração (cache do Electron)
+- 64-bit Windows
+- .NET Framework 4 `csc.exe` compiler (`npm run engine`)
+- Internet connection on first build (Electron cache)
 
-## Observações técnicas
+## Technical notes
 
-- COM gerenciado do .NET 4 falha neste chipset; o motor chama a vtable diretamente.
-- `PROPVARIANT` no x64 tem 24 bytes.
-- RGB não é enviado ao dongle: não há protocolo HID documentado no receptor XiiSound.
+- .NET 4 managed COM fails on this chipset; the engine calls the vtable directly.
+- `PROPVARIANT` is 24 bytes on x64.
+- RGB commands are not sent to the dongle: there is no documented HID protocol on the XiiSound receiver.
