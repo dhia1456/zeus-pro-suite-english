@@ -1,13 +1,13 @@
 const BANDS = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
 const PAGES = [
-  ["painel", "Painel"],
-  ["eq", "Equalizador"],
+  ["painel", "Dashboard"],
+  ["eq", "Equalizer"],
   ["surround", "Surround 7.1"],
-  ["mic", "Microfone"],
-  ["luz", "Iluminação"],
+  ["mic", "Microphone"],
+  ["luz", "Lighting"],
   ["mixer", "Mixer"],
-  ["controles", "Controles"],
-  ["diag", "Diagnóstico"],
+  ["controles", "Controls"],
+  ["diag", "Diagnostics"],
 ];
 
 let state, audio, usb, apo, page = "painel";
@@ -15,7 +15,7 @@ let state, audio, usb, apo, page = "painel";
 const $ = (id) => document.getElementById(id);
 
 function modeLabel(m) {
-  return { "24ghz": "2.4 GHz (dongle)", bluetooth: "Bluetooth 5.2", usb: "USB-C cabo", unknown: "Wireless" }[m] || m;
+  return { "24ghz": "2.4 GHz (dongle)", bluetooth: "Bluetooth 5.2", usb: "USB-C wired", unknown: "Wireless" }[m] || m;
 }
 
 function fmtHours(ms) {
@@ -56,8 +56,8 @@ async function refresh() {
   state = ss;
   const z = audio?.status?.zeus;
   $("sideStatus").textContent = z?.connected
-    ? `Conectado · ${modeLabel(z.render?.mode)}`
-    : "Headset não detectado";
+    ? `Connected · ${modeLabel(z.render?.mode)}`
+    : "Headset not detected";
   render();
 }
 
@@ -77,7 +77,7 @@ function render() {
   const z = audio?.status?.zeus || {};
   const view = $("view");
   if (page === "painel") {
-    header("Painel", "Redragon Zeus Pro H510-PRO preto sem fio 7.1");
+    header("Dashboard", "Redragon Zeus Pro H510-PRO preto sem fio 7.1");
     const pct = batteryPct();
     view.innerHTML = `
       <div class="grid cols-3">
@@ -94,31 +94,31 @@ function render() {
             <div>
               <div class="badge ${z.connected ? "ok" : "off"}">${z.connected ? "● Online" : "○ Offline"}</div>
               <p style="margin:10px 0 14px;font-size:15px">${z.render?.interface || "H510-PRO Wireless headset"}</p>
-              <div class="kv"><span>Modo</span><b>${modeLabel(z.render?.mode)}</b></div>
-              <div class="kv"><span>Saída</span><b>${z.render?.name || "—"}</b></div>
-              <div class="kv"><span>Microfone</span><b>${z.capture?.name || "—"}</b></div>
-              <div class="kv"><span>Chipset dongle</span><b>Weltrend 040B:0897</b></div>
+              <div class="kv"><span>Mode</span><b>${modeLabel(z.render?.mode)}</b></div>
+              <div class="kv"><span>Output</span><b>${z.render?.name || "—"}</b></div>
+              <div class="kv"><span>Microphone</span><b>${z.capture?.name || "—"}</b></div>
+              <div class="kv"><span>Dongle chipset</span><b>Weltrend 040B:0897</b></div>
               <div class="btn row">
-                <button class="btn primary" id="btnDefault">Tornar padrão</button>
-                <button class="btn" id="btnMute">${z.render?.mute ? "Desmutar" : "Mutar"} fone</button>
+                <button class="btn primary" id="btnDefault">Set as default</button>
+                <button class="btn" id="btnMute">${z.render?.mute ? "Unmute" : "Mute"} headset</button>
               </div>
             </div>
           </div>
         </div>
         <div class="card">
-          <h2>BATERIA 750 mAh</h2>
+          <h2>BATTERY 750 mAh</h2>
           <div style="font-size:42px;font-weight:700">${pct}%</div>
-          <p class="help">Estimativa da sessão (o dongle USB de áudio não reporta carga HID). Autonomia típica: 18 h em 2.4 GHz, ~22 h em Bluetooth. Carga ~3 h via USB-C.</p>
-          <div class="kv"><span>Sessão</span><b>${fmtHours(Date.now() - (state.battery.sessionStartedAt || Date.now()))}</b></div>
-          <button class="btn" id="btnBatt" style="margin-top:12px">Zerar sessão (headset cheio)</button>
+          <p class="help">Session estimate (the USB audio dongle does not report HID battery level). Typical battery life: 18 hours on 2.4 GHz, about 22 hours on Bluetooth. Charging takes about 3 hours via USB-C.</p>
+          <div class="kv"><span>Session</span><b>${fmtHours(Date.now() - (state.battery.sessionStartedAt || Date.now()))}</b></div>
+          <button class="btn" id="btnBatt" style="margin-top:12px">Reset session (headset fully charged)</button>
         </div>
         <div class="card">
           <h2>VOLUME</h2>
-          <div class="kv"><span>Fone</span><b id="volL">${Math.round(z.render?.volume || 0)}%</b></div>
+          <div class="kv"><span>Headset</span><b id="volL">${Math.round(z.render?.volume || 0)}%</b></div>
           <input type="range" min="0" max="100" value="${z.render?.volume || 0}" id="vol" />
-          <div class="kv" style="margin-top:16px"><span>Microfone</span><b>${Math.round(z.capture?.volume || 0)}%</b></div>
+          <div class="kv" style="margin-top:16px"><span>Microphone</span><b>${Math.round(z.capture?.volume || 0)}%</b></div>
           <input type="range" min="0" max="100" value="${z.capture?.volume || 0}" id="micVol" />
-          <p class="help" style="margin-top:12px">O H510-PRO tem GET_CUR de volume quebrado no USB. Este suite grava o valor em cache e usa SET — o mesmo quirk corrigido no Linux 6.x.</p>
+          <p class="help" style="margin-top:12px">The H510-PRO has a broken USB volume GET_CUR response. This suite caches the value and uses SET — the same quirk addressed in Linux 6.x.</p>
         </div>
       </div>`;
     $("vol").oninput = async (e) => {
@@ -141,11 +141,11 @@ function render() {
   }
 
   if (page === "eq") {
-    header("Equalizador 10 bandas", "Drivers 53 mm · 20 Hz–20 kHz · 17 Ω");
+    header("Equalizer 10 bandas", "53 mm drivers · 20 Hz–20 kHz · 17 Ω");
     const p = state.profiles[state.activeProfile];
     view.innerHTML = `
       <div class="card">
-        <h2>PERFIS</h2>
+        <h2>PRESETS</h2>
         <div class="presets" id="presets">
           ${Object.entries(state.profiles).map(([id, pr]) =>
             `<button data-id="${id}" class="${id === state.activeProfile ? "active" : ""}">${pr.name}</button>`
@@ -157,13 +157,13 @@ function render() {
               <input type="range" min="-12" max="12" step="0.5" value="${p.bands[i]}" data-i="${i}" />
             </label>`).join("")}
         </div>
-        <div class="kv"><span>Pré-amp</span><b>${state.master.preampDb} dB</b></div>
+        <div class="kv"><span>Preamp</span><b>${state.master.preampDb} dB</b></div>
         <input type="range" min="-12" max="0" step="0.5" value="${state.master.preampDb}" id="pre" />
         <p class="help" style="margin-top:12px">${apo?.installed
-          ? "Equalizer APO detectado — o EQ entra em todas as aplicações."
-          : "Instale o Equalizer APO para aplicar o EQ em todo o Windows. Sem ele, perfis ficam salvos e o volume/mixer já funcionam."}</p>
+          ? "Equalizer APO detected — EQ is applied to all applications."
+          : "Install Equalizer APO to apply EQ throughout Windows. Without it, presets are saved and volume/mixer controls still work."}</p>
         <div class="btn row">
-          <button class="btn primary" id="applyEq">Aplicar no sistema</button>
+          <button class="btn primary" id="applyEq">Apply system-wide</button>
         </div>
       </div>`;
     $("presets").onclick = (e) => {
@@ -183,30 +183,30 @@ function render() {
   }
 
   if (page === "surround") {
-    header("Surround virtual 7.1", "O H510-PRO é stereo físico (2×53 mm). O 7.1 é espacialização para fone.");
+    header("Virtual 7.1 Surround", "O H510-PRO é stereo físico (2×53 mm). O 7.1 é espacialização para headset.");
     const s = state.surround;
     view.innerHTML = `
       <div class="grid cols-2">
         <div class="card">
-          <h2>MOTOR ESPACIAL</h2>
-          <label class="help"><input type="checkbox" id="sOn" ${s.enabled ? "checked" : ""} /> Ativar virtualizador 7.1</label>
-          <div class="kv"><span>Imersão</span><b>${Math.round(s.amount * 100)}%</b></div>
+          <h2>SPATIAL ENGINE</h2>
+          <label class="help"><input type="checkbox" id="sOn" ${s.enabled ? "checked" : ""} /> Enable 7.1 virtualizer</label>
+          <div class="kv"><span>Immersion</span><b>${Math.round(s.amount * 100)}%</b></div>
           <input type="range" min="0" max="1" step="0.01" value="${s.amount}" id="sAmt" />
-          <div class="kv"><span>Atraso traseiro</span><b>${s.rearDelayMs} ms</b></div>
+          <div class="kv"><span>Rear delay</span><b>${s.rearDelayMs} ms</b></div>
           <input type="range" min="4" max="28" value="${s.rearDelayMs}" id="sDel" />
           <div class="kv"><span>Crossfeed</span><b>${Math.round(s.crossfeed * 100)}%</b></div>
           <input type="range" min="0" max="0.6" step="0.01" value="${s.crossfeed}" id="sXf" />
-          <div class="kv"><span>Centro / passos</span><b>${Math.round(s.center * 100)}%</b></div>
+          <div class="kv"><span>Center / footsteps</span><b>${Math.round(s.center * 100)}%</b></div>
           <input type="range" min="0" max="1" step="0.01" value="${s.center}" id="sC" />
-          <div class="kv"><span>LFE / graves</span><b>${Math.round(s.lfe * 100)}%</b></div>
+          <div class="kv"><span>LFE / bass</span><b>${Math.round(s.lfe * 100)}%</b></div>
           <input type="range" min="0" max="1" step="0.01" value="${s.lfe}" id="sL" />
         </div>
         <div class="card">
-          <h2>TESTE DE CANAIS</h2>
-          <p class="help">Toque cada posição. No Zeus Pro o “7.1” vira imagem binaural (frente, centro, laterais, traseira).</p>
+          <h2>CHANNEL TEST</h2>
+          <p class="help">Play each position. On the Zeus Pro, “7.1” is rendered as a binaural sound image (front, center, sides, rear).</p>
           <div class="btn row" id="tests">
             ${["FL","FR","C","LFE","SL","SR","BL","BR"].map((c) => `<button class="btn" data-c="${c}">${c}</button>`).join("")}
-            <button class="btn primary" data-c="sweep">Varredura</button>
+            <button class="btn primary" data-c="sweep">Sweep</button>
           </div>
           <p class="help" style="margin-top:16px">Drivers: 53 mm · 111 dB · 20–20 kHz. RF 2.4 GHz 2402–2477 MHz. Alcance ~10 m.</p>
         </div>
@@ -222,22 +222,22 @@ function render() {
   }
 
   if (page === "mic") {
-    header("Microfone", "Boom destacável · −42 dB · 100 Hz–10 kHz · cancelamento passivo");
+    header("Microphone", "Detachable boom mic · −42 dB · 100 Hz–10 kHz · passive noise cancellation");
     const m = state.mic;
     view.innerHTML = `
       <div class="card">
-        <div class="kv"><span>Ganho</span><b>${m.gainDb} dB</b></div>
+        <div class="kv"><span>Gain</span><b>${m.gainDb} dB</b></div>
         <input type="range" min="0" max="24" value="${m.gainDb}" id="g" />
         <div class="kv"><span>High-pass</span><b>${m.highpassHz} Hz</b></div>
         <input type="range" min="40" max="160" value="${m.highpassHz}" id="hp" />
-        <div class="kv"><span>Presença</span><b>${m.presenceDb} dB</b></div>
+        <div class="kv"><span>Presence</span><b>${m.presenceDb} dB</b></div>
         <input type="range" min="-3" max="9" value="${m.presenceDb}" id="pr" />
-        <div class="kv"><span>Sidetone (monitor)</span><b>${Math.round(m.sidetone * 100)}%</b></div>
+        <div class="kv"><span>Sidetone (monitoring)</span><b>${Math.round(m.sidetone * 100)}%</b></div>
         <input type="range" min="0" max="1" step="0.01" value="${m.sidetone}" id="st" />
-        <p class="help" style="margin-top:12px">Mute físico no headset tem prioridade. Atalho do suite: Ctrl+Shift+M. Se o mic vier baixo, suba o ganho aqui e no Windows (o dongle XiiSound às vezes inicia conservador).</p>
+        <p class="help" style="margin-top:12px">The headset's physical mute takes priority. Suite shortcut: Ctrl+Shift+M. If the mic level is low, increase the gain here and in Windows (the XiiSound dongle sometimes starts at a conservative level).</p>
         <div class="btn row">
-          <button class="btn" id="muteMic">${audio?.status?.zeus?.capture?.mute ? "Desmutar mic" : "Mutar mic"}</button>
-          <button class="btn primary" id="rec">Teste de 3 segundos</button>
+          <button class="btn" id="muteMic">${audio?.status?.zeus?.capture?.mute ? "Unmute mic" : "Mute mic"}</button>
+          <button class="btn primary" id="rec">3-second test</button>
         </div>
         <audio id="player" controls style="margin-top:14px;width:100%;display:none"></audio>
       </div>`;
@@ -255,12 +255,12 @@ function render() {
   }
 
   if (page === "luz") {
-    header("Iluminação 4 cores", "LED no copo — o dongle 040B:0897 é USB-áudio, RGB fica no MCU do headset");
+    header("Lighting 4 cores", "Ear-cup LED — dongle 040B:0897 is USB audio; RGB is controlled by the headset MCU");
     const l = state.lighting;
     view.innerHTML = `
       <div class="grid cols-2">
         <div class="card">
-          <h2>ESTÚDIO</h2>
+          <h2>STUDIO</h2>
           <div class="presets">
             ${["cycle","breath","static","off"].map((m) =>
               `<button class="${l.mode === m ? "active" : ""}" data-m="${m}">${m}</button>`
@@ -268,14 +268,14 @@ function render() {
           </div>
           <input type="color" id="col" value="${l.color}" style="width:100%;height:40px;background:transparent;border:0" />
           <div class="swatch" id="sw"></div>
-          <div class="kv"><span>Velocidade</span><b>${Math.round(l.speed * 100)}%</b></div>
+          <div class="kv"><span>Speed</span><b>${Math.round(l.speed * 100)}%</b></div>
           <input type="range" min="0" max="1" step="0.01" value="${l.speed}" id="sp" />
-          <div class="kv"><span>Brilho</span><b>${Math.round(l.brightness * 100)}%</b></div>
+          <div class="kv"><span>Brightness</span><b>${Math.round(l.brightness * 100)}%</b></div>
           <input type="range" min="0" max="1" step="0.01" value="${l.brightness}" id="br" />
         </div>
         <div class="card">
-          <h2>NO HARDWARE</h2>
-          <p class="help">No Zeus Pro preto, o ciclo de 4 cores (vermelho, azul, roxo, verde) e o 7.1 são acionados pelos botões do copo — não há relatório HID RGB publicado no receptor XiiSound. O estúdio aqui sincroniza a UI, o overlay e lembra o modo que você deixou no headset.</p>
+          <h2>ON THE HEADSET</h2>
+          <p class="help">On the black Zeus Pro, the 4-color cycle (red, blue, purple, green) and 7.1 are controlled by the ear-cup buttons — the XiiSound receiver has no publicly documented RGB HID report. This studio keeps the UI and overlay in sync and remembers the mode selected on the headset.</p>
         </div>
       </div>`;
     paintLed();
@@ -288,8 +288,8 @@ function render() {
   }
 
   if (page === "mixer") {
-    header("Mixer por aplicativo", "Sessões WASAPI no dispositivo padrão");
-    view.innerHTML = `<div class="card"><p class="help">Carregando sessões…</p></div>`;
+    header("Per-app mixer", "WASAPI sessions on the default device");
+    view.innerHTML = `<div class="card"><p class="help">Loading sessions…</p></div>`;
     window.zeus.sessions().then((res) => {
       const rows = (res.sessions || []).filter((s) => s.process);
       view.innerHTML = `
@@ -303,7 +303,7 @@ function render() {
               </tr>`).join("")}
             </tbody>
           </table>
-          ${rows.length ? "" : "<p class='help'>Nenhuma sessão de áudio ativa.</p>"}
+          ${rows.length ? "" : "<p class='help'>No active audio sessions.</p>"}
         </div>`;
       view.querySelectorAll("input").forEach((el) => {
         el.onchange = () => window.zeus.sessionVolume(Number(el.dataset.pid), Number(el.value));
@@ -314,40 +314,40 @@ function render() {
   }
 
   if (page === "controles") {
-    header("Controles do H510-PRO", "Mapa físico do Zeus Pro preto sem fio");
+    header("Controls do H510-PRO", "Physical controls on the black wireless Zeus Pro");
     view.innerHTML = `
       <div class="controls">
         ${[
-          ["Liga / modo", "Segure o power: liga. Toque: 2.4 GHz (“Game mode”) ↔ Bluetooth."],
-          ["Volume + / −", "No copo. No máximo o headset emite o bipe “du-dong”."],
-          ["Mute do mic", "Botão no boom ou no copo (conforme revisão). LED do mic apaga."],
-          ["RGB / 7.1", "Cicla as 4 cores e o efeito 7.1 onboard quando existir na revisão."],
-          ["Dongle USB", "LED fixo = pareado. Piscando = à espera. VID/PID 040B:0897."],
-          ["USB-C", "Carga 5 V / 500 mA (~3 h). Pode usar cabo para áudio USB na revisão tri-mode."],
+          ["Power / mode", "Press and hold Power to turn on. Press once to switch between 2.4 GHz (“Game mode”) and Bluetooth."],
+          ["Volume + / −", "On the ear cup. At maximum volume, the headset plays a “du-dong” beep."],
+          ["Mic mute", "Button on the boom or ear cup (depending on revision). The mic LED turns off."],
+          ["RGB / 7.1", "Cycles through the 4 colors and the onboard 7.1 effect, if supported by your revision."],
+          ["USB dongle", "Solid LED = paired. Blinking = waiting. VID/PID 040B:0897."],
+          ["USB-C", "5 V / 500 mA charging (about 3 hours). The tri-mode revision may also support USB audio over cable."],
         ].map(([t, d]) => `<div class="ctrl"><b>${t}</b><span class="help">${d}</span></div>`).join("")}
       </div>
       <div class="card" style="margin-top:16px">
-        <h2>ATALHOS DO SUITE</h2>
-        <div class="kv"><span>Abrir / esconder</span><b>Ctrl + Shift + Z</b></div>
+        <h2>SUITE SHORTCUTS</h2>
+        <div class="kv"><span>Show / hide</span><b>Ctrl + Shift + Z</b></div>
         <div class="kv"><span>Mute mic</span><b>Ctrl + Shift + M</b></div>
         <div class="kv"><span>Volume</span><b>Ctrl + Shift + ↑ / ↓</b></div>
       </div>`;
   }
 
   if (page === "diag") {
-    header("Diagnóstico", "USB, WASAPI e Equalizer APO");
+    header("Diagnostics", "USB, WASAPI, and Equalizer APO");
     const devices = audio?.status?.devices || [];
     view.innerHTML = `
       <div class="grid cols-2">
         <div class="card">
-          <h2>ENDPOINTS WINDOWS</h2>
+          <h2>WINDOWS ENDPOINTS</h2>
           <table>${devices.map((d) => `<tr><td>${d.flow}</td><td>${d.name}</td><td>${d.zeus ? "H510" : ""}</td></tr>`).join("")}</table>
         </div>
         <div class="card">
           <h2>PnP / DONGLE</h2>
-          <p class="help">Dongle visto: ${usb?.dongle ? "sim" : "não"} · ${usb?.chipset || ""} · ${usb?.vidPid || ""}</p>
+          <p class="help">Dongle detected: ${usb?.dongle ? "yes" : "no"} · ${usb?.chipset || ""} · ${usb?.vidPid || ""}</p>
           <table>${(usb?.devices || []).slice(0, 12).map((d) => `<tr><td>${d.name}</td><td>${d.status}</td></tr>`).join("")}</table>
-          <p class="help" style="margin-top:12px">Equalizer APO: ${apo?.installed ? "instalado em " + apo.root : "não instalado"}</p>
+          <p class="help" style="margin-top:12px">Equalizer APO: ${apo?.installed ? "installed at " + apo.root : "no instalado"}</p>
         </div>
       </div>`;
   }
