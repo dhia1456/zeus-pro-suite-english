@@ -143,6 +143,7 @@ function render() {
   if (page === "eq") {
     header("Equalizer 10 bandas", "53 mm drivers · 20 Hz–20 kHz · 17 Ω");
     const p = state.profiles[state.activeProfile];
+    const frequencies = p.frequencies || BANDS;
     view.innerHTML = `
       <div class="card">
         <h2>PRESETS</h2>
@@ -152,7 +153,7 @@ function render() {
           ).join("")}
         </div>
         <div class="eq">
-          ${BANDS.map((f, i) => `
+          ${frequencies.map((f, i) => `
             <label>${f < 1000 ? f : f / 1000 + "k"}
               <input type="range" min="-12" max="12" step="0.5" value="${p.bands[i]}" data-i="${i}" />
             </label>`).join("")}
