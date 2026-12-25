@@ -1,45 +1,45 @@
-# Uso
+# Usage
 
-## Painel
+## Dashboard
 
-Mostra conexão, modo (2.4 GHz / Bluetooth / USB), nomes WASAPI, volume do fone e do microfone, e uma **estimativa** de bateria. O dongle USB áudio **não** reporta carga HID; a porcentagem usa a sessão (18 h em 2.4 GHz, ~22 h em Bluetooth, célula 750 mAh). Use **Zerar sessão** depois de uma carga completa.
+Shows connection status, mode (2.4 GHz / Bluetooth / USB), WASAPI device names, headset and microphone volume, and an **estimated** battery level. The USB audio dongle does **not** report battery level over HID; the percentage is estimated from session time (18 hours on 2.4 GHz, about 22 hours on Bluetooth, 750 mAh cell). Use **Reset session** after fully charging the headset.
 
-**Tornar padrão** define o H510-PRO como dispositivo de reprodução e gravação do Windows (console, multimídia e comunicações).
+**Set as default** makes the H510-PRO the default Windows playback and recording device (console, multimedia, and communications).
 
-O volume USB deste modelo tem GET_CUR quebrado: o Windows às vezes mostra um valor “grudado”. O suite grava o nível real com SET.
+This model's USB volume GET_CUR response is broken: Windows may sometimes show a “stuck” value. The suite writes the actual level using SET.
 
-## Equalizador
+## Equalizer
 
-Dez bandas (31 Hz–16 kHz) e perfis:
+Ten bands (31 Hz–16 kHz) and presets:
 
-- Plano, FPS / Passos, Música, Filme / 7.1, Voz / Chat, Bass Boost, Competitivo
+- Flat, FPS / Footsteps, Music, Movie / 7.1, Voice / Chat, Bass Boost, Competitive
 
-O pré-amp negativo evita clipping. **Aplicar no sistema** exige Equalizer APO instalado.
+Negative preamp values help prevent clipping. **Apply system-wide** requires Equalizer APO to be installed.
 
-## Surround 7.1
+## 7.1 Surround
 
-Os copos são estéreo (2×53 mm). O 7.1 do suite é espacialização (crossfeed, atraso traseiro, ênfase de centro/passos, LFE). **Teste de canais** toca tons nas posições FL–BR.
+The ear cups contain stereo drivers (2 × 53 mm). The suite's 7.1 feature is virtual spatialization (crossfeed, rear delay, center/footstep emphasis, and LFE). **Channel test** plays tones at the FL–BR positions.
 
-No hardware, um botão do copo pode ciclar o efeito 7.1 onboard da revisão; isso é independente do DSP do Windows.
+A button on the headset may cycle its onboard 7.1 effect, depending on the hardware revision. This is independent of the Windows DSP.
 
-## Microfone
+## Microphone
 
-Boom destacável (−42 dB, 100 Hz–10 kHz). Ajuste ganho, high-pass, presença e sidetone. Mute: botão físico, botão no suite ou `Ctrl+Shift+M`. **Teste de 3 segundos** grava pelo dispositivo padrão de captura.
+Detachable boom mic (−42 dB, 100 Hz–10 kHz). Adjust gain, high-pass, presence, and sidetone. Mute using the physical button, the suite button, or `Ctrl+Shift+M`. The **3-second test** records from the default input device.
 
-## Iluminação
+## Lighting
 
-O receptor `040B:0897` não expõe RGB por HID público. As 4 cores (ciclo no copo) são controladas no headset. O estúdio do suite guarda o modo visual (cycle / breath / static) para a interface.
+The `040B:0897` receiver does not expose RGB over a public HID interface. The four colors (cycled on the ear cup) are controlled by the headset. The suite's studio stores the visual mode (cycle / breath / static) for the interface.
 
-## Mixer e diagnóstico
+## Mixer and diagnostics
 
-O mixer lista sessões WASAPI do dispositivo padrão. Diagnóstico lista endpoints, PnP (dongle/H510) e se o Equalizer APO está presente.
+The mixer lists WASAPI sessions on the default device. Diagnostics lists endpoints, PnP devices (dongle/H510), and whether Equalizer APO is present.
 
-## Atalhos globais
+## Global shortcuts
 
-| Atalho | Ação |
+| Shortcut | Action |
 | --- | --- |
-| `Ctrl+Shift+Z` | Mostrar / esconder a janela |
-| `Ctrl+Shift+M` | Mute do microfone |
-| `Ctrl+Shift+↑` / `↓` | Volume do fone |
+| `Ctrl+Shift+Z` | Show / hide the window |
+| `Ctrl+Shift+M` | Mute the microphone |
+| `Ctrl+Shift+↑` / `↓` | Adjust headset volume |
 
-Fechar a janela envia o app para a **bandeja**; saia pelo menu do ícone.
+Closing the window minimizes the app to the **system tray**; exit using the tray icon menu.
