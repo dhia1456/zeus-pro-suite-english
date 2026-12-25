@@ -1,36 +1,36 @@
-# Instalação
+# Installation
 
-## Instalador (.exe)
+## Installer (.exe)
 
-O pacote NSIS **Zeus Pro Suite Setup** instala para o usuário atual:
+The NSIS **Zeus Pro Suite Setup** package installs for the current user:
 
-- Pasta típica: `%LOCALAPPDATA%\Programs\Zeus Pro Suite`
-- Atalho na área de trabalho e no menu Iniciar
-- Motor nativo `AudioEngine.exe` (WASAPI / Core Audio)
+- Typical location: `%LOCALAPPDATA%\\Programs\\Zeus Pro Suite`
+- Desktop and Start Menu shortcuts
+- Native `AudioEngine.exe` engine (WASAPI / Core Audio)
 
-Passos:
+Steps:
 
-1. Baixe `ZeusProSuite-Setup-1.0.0.exe` na página de Releases do repositório.
-2. Se o SmartScreen bloquear, clique em **Mais informações** e **Executar assim mesmo**.
-3. Siga o assistente (idioma português).
-4. Conecte o dongle USB e ligue o Zeus Pro (modo 2.4 GHz / “Game mode”).
-5. Abra **Zeus Pro Suite** e confirme o painel em **Online**.
+1. Download `ZeusProSuite-Setup-1.0.0.exe` from the repository's Releases page.
+2. If SmartScreen blocks it, click **More info** and then **Run anyway**.
+3. Follow the setup wizard (the installer may display Portuguese text).
+4. Connect the USB dongle and turn on the Zeus Pro (2.4 GHz / “Game mode”).
+5. Open **Zeus Pro Suite** and confirm that the dashboard shows **Online**.
 
-Desinstalar: Configurações do Windows → Aplicativos → Zeus Pro Suite, ou o desinstalador no menu Iniciar.
+Uninstall through Windows Settings → Apps → Zeus Pro Suite, or use the uninstaller in the Start Menu.
 
-## Equalizer APO (opcional, recomendado)
+## Equalizer APO (optional, recommended)
 
-Sem o APO, volume, mute, dispositivo padrão e mixer já funcionam. Com o APO, o equalizador de 10 bandas e o virtualizador 7.1 entram em **todas** as aplicações.
+Without APO, volume, mute, default device, and mixer controls still work. With APO, the 10-band equalizer and 7.1 virtualizer can be applied to **all** applications.
 
-1. Instale o [Equalizer APO](https://sourceforge.net/projects/equalizerapo/).
-2. No configurator, marque **H510-PRO Wireless headset** (saída e, se quiser o chain no mic, a captura).
-3. Reinicie o áudio quando pedido.
-4. No suite, abra **Equalizador** → **Aplicar no sistema**. O arquivo gerado é `C:\Program Files\EqualizerAPO\config\zeus-pro.txt`.
+1. Install [Equalizer APO](https://sourceforge.net/projects/equalizerapo/).
+2. In the Configurator, select **H510-PRO Wireless headset** (output and, if you want to apply processing to the mic, capture).
+3. Restart audio when prompted.
+4. In the suite, open **Equalizer** → **Apply system-wide**. The generated file is `C:\\Program Files\\EqualizerAPO\\config\\zeus-pro.txt`.
 
-## Requisitos
+## Requirements
 
-- Windows 10 ou 11 64 bits
-- Headset Redragon Zeus Pro H510-PRO
-- Dongle 2.4 GHz na USB (VID `040B`, PID `0897`)
+- 64-bit Windows 10 or 11
+- Redragon Zeus Pro H510-PRO headset
+- 2.4 GHz USB dongle (VID `040B`, PID `0897`)
 
-Bluetooth e USB-C também aparecem como endpoints Windows, mas o caso principal é o dongle XiiSound.
+Bluetooth and USB-C also appear as Windows endpoints, but the primary use case is the XiiSound dongle.
