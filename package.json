@@ -1,7 +1,7 @@
 {
   "name": "zeus-pro-suite",
   "version": "1.0.0",
-  "description": "Software completo para Redragon Zeus Pro H510-PRO (preto, sem fio, 7.1)",
+  "description": "Complete control software for the Redragon Zeus Pro H510-PRO (black, wireless, 7.1)",
   "main": "src/main/main.js",
   "author": "Rodrigo",
   "license": "MIT",
