@@ -1,46 +1,46 @@
 # Zeus Pro Suite
 
-Software de controle para o **Redragon Zeus Pro H510-PRO** (preto, sem fio, 7.1).
+Control software for the **Redragon Zeus Pro H510-PRO** (black, wireless, 7.1).
 
-Detecta o headset pelo endpoint WASAPI `H510-PRO Wireless headset` e pelo dongle USB **040B:0897** (Weltrend / XiiSound). Controla volume, mute, dispositivo padrão, mixer por aplicativo, equalizador de 10 bandas, virtualizador 7.1, microfone, perfis e diagnóstico.
+Detects the headset through the WASAPI endpoint `H510-PRO Wireless headset` and USB dongle **040B:0897** (Weltrend / XiiSound). Controls volume, mute, default device, per-app mixer, 10-band equalizer, virtual 7.1 surround, microphone, profiles, and diagnostics.
 
-> Não é software oficial da Redragon. O dongle é USB áudio (não HID RGB): as 4 cores e parte do 7.1 onboard ficam nos botões do copo.
+> This is not official Redragon software. The dongle is a USB audio device (not HID RGB): the four lighting colors and some onboard 7.1 functions are controlled using the headset's ear-cup buttons.
 
-## Instalar (Windows)
+## Install (Windows)
 
-1. Baixe **ZeusProSuite-Setup-1.0.0.exe** em [Releases](https://github.com/dorrigro/zeus-pro-suite/releases).
-2. Execute o instalador (per-user, atalho na área de trabalho e no menu Iniciar).
-3. Ligue o headset no dongle 2.4 GHz.
-4. Opcional: instale o [Equalizer APO](https://sourceforge.net/projects/equalizerapo/) e escolha o dispositivo `H510-PRO Wireless headset` para o EQ/7.1 valer em todos os programas.
+1. Download **ZeusProSuite-Setup-1.0.0.exe** from [Releases](https://github.com/dorrigro/zeus-pro-suite/releases).
+2. Run the installer (per-user installation, with Desktop and Start Menu shortcuts).
+3. Turn on the headset with the 2.4 GHz dongle connected.
+4. Optional: install [Equalizer APO](https://sourceforge.net/projects/equalizerapo/) and select the `H510-PRO Wireless headset` device to apply EQ/7.1 system-wide.
 
-O Windows SmartScreen pode avisar porque o instalador não é assinado com certificado de código. Use **Mais informações → Executar assim mesmo**.
+Windows SmartScreen may display a warning because the installer is not code-signed. Select **More info → Run anyway** if you trust the file.
 
-Documentação: [Instalação](docs/INSTALACAO.md) · [Uso](docs/USO.md) · [Desenvolvimento](docs/DESENVOLVIMENTO.md)
+Documentation: [Installation](docs/INSTALACAO.md) · [Usage](docs/USO.md) · [Development](docs/DESENVOLVIMENTO.md)
 
-## O que o suite faz
+## Features
 
-| Módulo | Função |
+| Module | Function |
 | --- | --- |
-| Painel | Detecção ao vivo, volume, mute, padrão do Windows, bateria estimada (750 mAh / ~18 h 2.4 G) |
-| Equalizador | 10 bandas + perfis FPS, música, filme, voz, bass, competitivo |
-| Surround 7.1 | Crossfeed, atraso traseiro, centro, LFE e teste de canais |
-| Microfone | Ganho, high-pass, presença, sidetone, mute, teste de gravação |
-| Mixer | Volume por processo (WASAPI sessions) |
-| Diagnóstico | Endpoints, PnP, VID/PID, Equalizer APO |
+| Dashboard | Live detection, volume, mute, Windows default device, estimated battery (750 mAh / ~18 h on 2.4 GHz) |
+| Equalizer | 10 bands + FPS, music, movie, voice, bass, and competitive presets |
+| 7.1 Surround | Crossfeed, rear delay, center, LFE, and channel test |
+| Microphone | Gain, high-pass, presence, sidetone, mute, and recording test |
+| Mixer | Per-process volume (WASAPI sessions) |
+| Diagnostics | Endpoints, PnP, VID/PID, and Equalizer APO status |
 
-Atalhos: `Ctrl+Shift+Z` abre/esconde, `Ctrl+Shift+M` mute do mic, `Ctrl+Shift+↑/↓` volume.
+Shortcuts: `Ctrl+Shift+Z` shows/hides the app, `Ctrl+Shift+M` mutes the mic, and `Ctrl+Shift+↑/↓` adjusts volume.
 
-O dongle devolve GET_CUR de volume “grudado” (quirk também documentado no kernel Linux). O suite aplica o volume via SET.
+The dongle returns a stuck GET_CUR volume value (a quirk also documented in the Linux kernel). The suite applies volume using SET.
 
 ## Hardware
 
-- Drivers 53 mm, 17 Ω, 111 dB, 20 Hz–20 kHz
-- Mic boom destacável, −42 dB, 100 Hz–10 kHz
+- 53 mm drivers, 17 Ω, 111 dB, 20 Hz–20 kHz
+- Detachable boom microphone, −42 dB, 100 Hz–10 kHz
 - Tri-mode: 2.4 GHz + Bluetooth 5.2 + USB-C
-- Bateria 3.7 V 750 mAh, carga ~3 h a 5 V / 500 mA
-- RF 2402–2477 MHz, alcance ~10 m
+- 3.7 V 750 mAh battery, approximately 3 hours to charge at 5 V / 500 mA
+- RF 2402–2477 MHz, range approximately 10 m
 
-## Desenvolvimento
+## Development
 
 ```bat
 npm install
@@ -49,4 +49,4 @@ npm start
 npm run dist
 ```
 
-`npm run dist` gera `dist\ZeusProSuite-Setup-1.0.0.exe`.
+`npm run dist` creates `dist\\ZeusProSuite-Setup-1.0.0.exe`.
