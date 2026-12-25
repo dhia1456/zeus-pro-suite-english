@@ -183,7 +183,7 @@ function render() {
   }
 
   if (page === "surround") {
-    header("Virtual 7.1 Surround", "O H510-PRO é stereo físico (2×53 mm). O 7.1 é espacialização para headset.");
+    header("Virtual 7.1 Surround", "The H510-PRO has physical stereo drivers (2×53 mm). 7.1 is virtual spatialization for headphones.");
     const s = state.surround;
     view.innerHTML = `
       <div class="grid cols-2">
